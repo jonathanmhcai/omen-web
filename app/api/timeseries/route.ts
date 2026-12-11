@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const CLOB_PRICES_HISTORY_URL = "https://clob.polymarket.com/prices-history";
+const PRICES_HISTORY_URL = "https://data-api.polymarket.com/v2/prices-history";
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams.toString();
-  const res = await fetch(`${CLOB_PRICES_HISTORY_URL}?${searchParams}`);
+  const res = await fetch(`${PRICES_HISTORY_URL}?${searchParams}`);
 
   if (!res.ok) {
     return NextResponse.json(
-      { error: `Polymarket CLOB error: ${res.status}` },
+      { error: `Polymarket price history error: ${res.status}` },
       { status: res.status }
     );
   }
